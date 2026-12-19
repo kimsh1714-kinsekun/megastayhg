@@ -40,7 +40,7 @@
 <link rel="icon" type="image/png" sizes="192x192" href="favicon-192x192.png">
 <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
 <script type="application/ld+json">
-{"@context":"https://schema.org","@graph":[{"@type":"LodgingBusiness","@id":"https://kimsh1714-kinsekun.github.io/megastayhg/#lodging","name":"메가스테이 화곡","alternateName":"MegaStay Hwagok","url":"https://kimsh1714-kinsekun.github.io/megastayhg/","logo":"https://kimsh1714-kinsekun.github.io/megastayhg/assets/logo-512.png","image":["https://kimsh1714-kinsekun.github.io/megastayhg/assets/logo-512.png","https://kimsh1714-kinsekun.github.io/megastayhg/assets/og.jpg"],"telephone":"+82-70-8080-5351","email":"wjdwldus20@hanmail.net","priceRange":"월 65만~80만 원","address":{"@type":"PostalAddress","streetAddress":"곰달래로 236, 2층","addressLocality":"강서구","addressRegion":"서울특별시","addressCountry":"KR"},"sameAs":["https://blog.naver.com/megastay_mokdong","https://www.instagram.com/megastay_hwagog","https://talk.naver.com/ct/w4s2hk","https://pf.kakao.com/_tEfxfG","https://m.place.naver.com/place/1818552080/home"]},{"@type":"Organization","@id":"https://kimsh1714-kinsekun.github.io/megastayhg/#organization","name":"메가스테이 화곡","url":"https://kimsh1714-kinsekun.github.io/megastayhg/","logo":{"@type":"ImageObject","url":"https://kimsh1714-kinsekun.github.io/megastayhg/assets/logo-512.png","width":512,"height":512},"image":"https://kimsh1714-kinsekun.github.io/megastayhg/assets/logo-512.png","telephone":"+82-70-8080-5351","email":"wjdwldus20@hanmail.net","address":{"@type":"PostalAddress","streetAddress":"곰달래로 236, 2층","addressLocality":"강서구","addressRegion":"서울특별시","addressCountry":"KR"}}]}
+{"@context":"https://schema.org","@graph":[{"@type":"LodgingBusiness","@id":"https://kimsh1714-kinsekun.github.io/megastayhg/#lodging","name":"메가스테이 화곡","alternateName":"MegaStay Hwagok","description":"서울 강서구 화곡동 고시원 메가스테이 화곡 — 개인 욕실·개별 드럼세탁기를 갖춘 오피스텔식 프리미엄 레지던스. 월 65만 원부터, 보증금 20만 원.","url":"https://kimsh1714-kinsekun.github.io/megastayhg/","logo":"https://kimsh1714-kinsekun.github.io/megastayhg/assets/logo-512.png","image":["https://kimsh1714-kinsekun.github.io/megastayhg/assets/logo-512.png","https://kimsh1714-kinsekun.github.io/megastayhg/assets/og.jpg"],"telephone":"+82-70-8080-5351","email":"wjdwldus20@hanmail.net","priceRange":"월 65만~80만 원","address":{"@type":"PostalAddress","streetAddress":"곰달래로 236, 2층","addressLocality":"강서구","addressRegion":"서울특별시","addressCountry":"KR"},"sameAs":["https://blog.naver.com/megastay_mokdong","https://www.instagram.com/megastay_hwagog","https://talk.naver.com/ct/w4s2hk","https://pf.kakao.com/_tEfxfG","https://m.place.naver.com/place/1818552080/home"]},{"@type":"Organization","@id":"https://kimsh1714-kinsekun.github.io/megastayhg/#organization","name":"메가스테이 화곡","url":"https://kimsh1714-kinsekun.github.io/megastayhg/","logo":{"@type":"ImageObject","url":"https://kimsh1714-kinsekun.github.io/megastayhg/assets/logo-512.png","width":512,"height":512},"image":"https://kimsh1714-kinsekun.github.io/megastayhg/assets/logo-512.png","telephone":"+82-70-8080-5351","email":"wjdwldus20@hanmail.net","address":{"@type":"PostalAddress","streetAddress":"곰달래로 236, 2층","addressLocality":"강서구","addressRegion":"서울특별시","addressCountry":"KR"}}]}
 </script>
 <style>
   :root{
@@ -211,6 +211,46 @@
   .final p{color:#cfc5b9;font-size:16px}
   .final .hero-btns{justify-content:center}
 
+  /* video */
+  .video-grid{display:grid;gap:18px;margin-top:28px}
+  .video-card{background:var(--paper);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;box-shadow:var(--shadow);display:flex;flex-direction:column}
+  .video-thumb{position:relative;display:block;width:100%;aspect-ratio:16/9;border:0;padding:0;background:#1b1714;cursor:pointer;overflow:hidden}
+  .video-thumb img{width:100%;height:100%;object-fit:cover}
+  .video-thumb .play{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:60px;height:60px;border-radius:50%;background:rgba(255,255,255,.95);display:flex;align-items:center;justify-content:center;box-shadow:0 8px 22px rgba(0,0,0,.32);transition:transform .15s}
+  .video-thumb .play svg{width:26px;height:26px;fill:var(--accent);margin-left:3px}
+  .video-thumb:hover .play{transform:translate(-50%,-50%) scale(1.08)}
+  .video-thumb.playing{cursor:default}
+  .video-thumb iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+  .video-body{padding:16px 18px 18px;display:flex;flex-direction:column;gap:4px;flex:1}
+  .video-body h3{font-size:16px;font-weight:800;line-height:1.4;letter-spacing:-.02em}
+  .video-src{font-size:13px;color:var(--ink-3);font-weight:600}
+  .video-link{margin-top:10px;font-size:13px;font-weight:700;color:var(--wood-d);text-decoration:underline;text-underline-offset:2px;align-self:flex-start}
+  .video-link::after{content:" ↗"}
+
+  /* around */
+  #around{background:var(--paper)}
+  .ar-safety{display:flex;gap:14px;align-items:center;background:#f1e8dc;border:1.5px solid #dcc6aa;border-radius:var(--radius);padding:16px 18px;margin-top:24px}
+  .ar-safety .ar-ic{flex:none;background:#fff}
+  .ar-safety strong{display:block;font-size:17px;font-weight:800;letter-spacing:-.02em;color:var(--wood-d)}
+  .ar-safety p{font-size:14.5px;color:var(--ink-2);margin-top:2px}
+  .around-grid{display:grid;gap:10px;margin-top:14px}
+  .ar-card{display:grid;grid-template-columns:44px 1fr;gap:14px;align-items:start;background:var(--bg);border:1px solid var(--line);border-radius:var(--radius);padding:16px}
+  .ar-ic{width:44px;height:44px;border-radius:12px;background:var(--paper);color:var(--wood-d);display:flex;align-items:center;justify-content:center}
+  .ar-ic svg{width:23px;height:23px}
+  .ar-body h3{font-size:16px;font-weight:800;letter-spacing:-.02em;line-height:1.35}
+  .ar-meta{display:inline-block;font-size:12.5px;font-weight:800;color:var(--wood-d);background:#f1e8dc;border-radius:999px;padding:3px 9px;margin-top:5px;line-height:1.35}
+  .ar-body p{font-size:14px;color:var(--ink-2);margin-top:7px;line-height:1.6}
+  @media (min-width:760px){.around-grid{grid-template-columns:repeat(2,1fr);gap:12px}.video-grid{grid-template-columns:repeat(3,1fr);gap:16px}}
+  @media (min-width:1000px){.around-grid{grid-template-columns:repeat(3,1fr)}}
+
+  /* reviews */
+  .review-card{background:var(--accent);color:#fff;border-radius:24px;padding:32px 24px;margin-top:28px;text-align:center;display:flex;flex-direction:column;align-items:center;gap:10px}
+  .review-card .rev-ic{width:52px;height:52px;border-radius:14px;background:rgba(255,255,255,.1);color:#d9b88f;display:flex;align-items:center;justify-content:center}
+  .review-card .rev-ic svg{width:26px;height:26px}
+  .review-card h3{font-size:clamp(19px,4.4vw,24px);font-weight:800;letter-spacing:-.02em;line-height:1.35}
+  .review-card p{font-size:15px;color:#cfc5b9;max-width:560px}
+  .review-card .btn{margin-top:10px;height:auto;min-height:52px;padding:12px 22px;line-height:1.3;text-align:center;white-space:normal;max-width:100%}
+
   /* english summary */
   .en-summary{background:#efe9df;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
   .en-summary .en-title{font-size:13px;font-weight:700;letter-spacing:.18em;color:var(--wood);text-transform:uppercase}
@@ -339,7 +379,7 @@
       <img class="mark" src="assets/logo.png" width="42" height="42" alt="메가스테이 화곡 로고" data-i18n-alt="logo_alt"><b>MEGA STAY</b><small data-i18n="brand_sub">메가스테이 화곡</small>
     </a>
     <nav class="menu" aria-label="주요 메뉴" data-i18n-aria="nav_label">
-      <a href="#rooms" data-i18n="nav_rooms">객실</a><a href="#options" data-i18n="nav_options">기본 옵션</a><a href="#common" data-i18n="nav_common">공용시설</a><a href="#faq" data-i18n="nav_faq">자주 묻는 질문</a><a href="#location" data-i18n="nav_location">오시는 길</a><a href="#contact" data-i18n="nav_contact">연락처</a>
+      <a href="#rooms" data-i18n="nav_rooms">객실</a><a href="#options" data-i18n="nav_options">기본 옵션</a><a href="#common" data-i18n="nav_common">공용시설</a><a href="#video" data-i18n="nav_video">영상</a><a href="#around" data-i18n="nav_around">주변</a><a href="#reviews" data-i18n="nav_review">후기</a><a href="#faq" data-i18n="nav_faq">자주 묻는 질문</a><a href="#location" data-i18n="nav_location">오시는 길</a><a href="#contact" data-i18n="nav_contact">연락처</a>
     </nav>
     <div class="hdr-right">
       <div class="lang-switch" role="group" aria-label="Language / 언어">
@@ -363,9 +403,9 @@
     <div class="hero-copy">
       <div class="wrap">
         <span class="tag"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg><span data-i18n="hero_tag">서울 강서구 곰달래로 236 · 2층 (화곡동)</span></span>
-        <h1 data-i18n-html="hero_title">화곡동 고시원,<br>메가스테이 화곡</h1>
+        <h1 data-i18n-html="hero_title">오피스텔식 프리미엄 레지던스<br>메가스테이 화곡</h1>
         <p class="hero-price" data-i18n-html="hero_price">월 <b>65만원</b>부터</p>
-        <p class="hero-desc" data-i18n="hero_desc">개인 욕실과 드럼세탁기를 갖춘 화곡동 프리미엄 고시원(원룸텔). 보증금 20만 원으로 시작하세요.</p>
+        <p class="hero-desc" data-i18n="hero_desc">개인 욕실과 드럼세탁기를 갖춘 화곡동 프리미엄 레지던스. 보증금 20만 원으로 시작하세요.</p>
         <div class="chips">
           <span class="chip" data-i18n="chip_deposit">보증금 20만 원</span><span class="chip" data-i18n="chip_private">모든 방 개인 욕실·드럼세탁기</span><span class="chip" data-i18n="chip_14">14가지 기본 구성품</span>
         </div>
@@ -445,7 +485,173 @@
       <p class="lead" data-i18n="common_lead">공용 주방에서 원두커피·밥·라면을 무료로 이용할 수 있어요. 공용 건조기 2대와 정수기, 전기밥솥, 식기·조리도구가 준비돼 있습니다.</p>
       <div class="cm-grid" id="cmGrid"></div>
       <div class="cm-feats">
-        <span data-i18n="cf_1">공용 주방</span><span data-i18n="cf_2">무료 원두커피</span><span data-i18n="cf_3">무료 밥 · 라면</span><span data-i18n="cf_4">전기밥솥 · 정수기</span><span data-i18n="cf_5">식기 · 조리도구</span><span data-i18n="cf_6">공용 건조기 2대</span><span data-i18n="cf_7">무선청소기 2대</span><span data-i18n="cf_8">택배 보관함</span><span data-i18n="cf_9">공용건조기 빨래 보관함</span>
+        <span data-i18n="cf_1">공용 주방</span><span data-i18n="cf_2">무료 원두커피</span><span data-i18n="cf_3">무료 밥 · 라면</span><span data-i18n="cf_4">전기밥솥 · 정수기</span><span data-i18n="cf_5">식기 · 조리도구</span><span data-i18n="cf_6">공용 건조기 2대</span><span data-i18n="cf_7">무선청소기 2대 (방청소용 · 공용공간청소용 별도)</span><span data-i18n="cf_8">택배 보관함</span><span data-i18n="cf_9">공용건조기 빨래 보관함</span>
+      </div>
+    </div>
+  </section>
+
+  <section id="video">
+    <div class="wrap">
+      <span class="eyebrow">Video</span>
+      <h2 data-i18n="video_h2">객실과 공용공간을 영상으로 보세요</h2>
+      <p class="lead" data-i18n="video_lead">유튜브 영상 3편에서 메가스테이 화곡의 객실과 공용공간을 직접 확인하실 수 있어요. 재생 버튼을 누르면 이 페이지에서 바로 재생됩니다.</p>
+      <div class="video-grid">
+        <article class="video-card reveal">
+          <button type="button" class="video-thumb" data-yid="uBV6lNQbRvQ" aria-label="영상 재생: 마곡역 목동역 화곡동 프리미엄 레지던스 메가스테이 화곡점" data-i18n-aria="vid1_play">
+            <img src="assets/video-01.jpg" width="960" height="540" alt="메가스테이 화곡 욕실 내부 — 유튜브 영상 썸네일" data-i18n-alt="vid1_alt" loading="lazy">
+            <span class="play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5.5v13l11-6.5-11-6.5z"/></svg></span>
+          </button>
+          <div class="video-body">
+            <h3 data-i18n="vid1_t">마곡역 목동역 화곡동 프리미엄 레지던스 메가스테이 화곡점</h3>
+            <p class="video-src" data-i18n="vid1_c">김성훈</p>
+            <a class="video-link" href="https://www.youtube.com/watch?v=uBV6lNQbRvQ" target="_blank" rel="noopener" data-i18n="video_watch">YouTube에서 보기</a>
+          </div>
+        </article>
+        <article class="video-card reveal">
+          <button type="button" class="video-thumb" data-yid="M5NfUhhxtIE" aria-label="영상 재생: 서울시 강서구 화곡동! 프리미엄 레지던스 '메가스테이 화곡점'" data-i18n-aria="vid2_play">
+            <img src="assets/video-02.jpg" width="1280" height="720" alt="메가스테이 화곡 객실 내부 — 유튜브 영상 썸네일" data-i18n-alt="vid2_alt" loading="lazy">
+            <span class="play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5.5v13l11-6.5-11-6.5z"/></svg></span>
+          </button>
+          <div class="video-body">
+            <h3 data-i18n="vid2_t">서울시 강서구 화곡동! 프리미엄 레지던스 '메가스테이 화곡점'</h3>
+            <p class="video-src" data-i18n="vid2_c">빌리투어</p>
+            <a class="video-link" href="https://www.youtube.com/watch?v=M5NfUhhxtIE" target="_blank" rel="noopener" data-i18n="video_watch">YouTube에서 보기</a>
+          </div>
+        </article>
+        <article class="video-card reveal">
+          <button type="button" class="video-thumb" data-yid="bU_vezVRXdQ" aria-label="영상 재생: 고시원 창업은 이렇게(2) '메가스테이 화곡점'" data-i18n-aria="vid3_play">
+            <img src="assets/video-03.jpg" width="960" height="540" alt="메가스테이 화곡 객실 내부 — 유튜브 영상 썸네일" data-i18n-alt="vid3_alt" loading="lazy">
+            <span class="play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5.5v13l11-6.5-11-6.5z"/></svg></span>
+          </button>
+          <div class="video-body">
+            <h3 data-i18n="vid3_t">고시원 창업은 이렇게(2) '메가스테이 화곡점'</h3>
+            <p class="video-src" data-i18n="vid3_c">고시원스터디</p>
+            <a class="video-link" href="https://www.youtube.com/watch?v=bU_vezVRXdQ" target="_blank" rel="noopener" data-i18n="video_watch">YouTube에서 보기</a>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="around">
+    <div class="wrap">
+      <span class="eyebrow">Around</span>
+      <h2 data-i18n="around_h2">주변 환경 · 생활 편의시설</h2>
+      <p class="lead" data-i18n="around_lead">화곡동 남부시장과 목동역·까치산역, 학원가와 병원까지 가까워 생활하기 편한 대로변 입지예요.</p>
+      <div class="ar-safety reveal">
+        <span class="ar-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3.5 5 6v5.5c0 4.2 3 7.4 7 8.5 4-1.1 7-4.3 7-8.5V6z"/><path d="M9 12l2 2 4-4"/></svg></span>
+        <div><strong data-i18n="around_safety_h">대로변이라 안전해요</strong><p data-i18n="around_safety_p">대로변에 위치해 유흥업소·노래방이 없어 조용하고 안전합니다.</p></div>
+      </div>
+      <div class="around-grid">
+        <div class="ar-card reveal">
+          <span class="ar-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 6.5C10.5 5 8 4.5 5 5v12.5c3-.5 5.5 0 7 1.5 1.5-1.5 4-2 7-1.5V5c-3-.5-5.5 0-7 1.5z"/><path d="M12 6.5V19"/></svg></span>
+          <div class="ar-body">
+            <h3 data-i18n="ar1_t">시대인재 목동</h3>
+            <span class="ar-meta" data-i18n="ar1_m">버스 약 10분</span>
+            <p data-i18n="ar1_d">버스로 약 10분. 화곡동남부시장(도보 30초)·성석교회(도보 1분) 정류장에서 바로 이용해요.</p>
+          </div>
+        </div>
+        <div class="ar-card reveal">
+          <span class="ar-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20l4.5-1L20 7.5 16.5 4 5 15.5z"/><path d="M14 6.5l3.5 3.5"/></svg></span>
+          <div class="ar-body">
+            <h3 data-i18n="ar2_t">종로학원 목동</h3>
+            <span class="ar-meta" data-i18n="ar2_m">버스 약 10분</span>
+            <p data-i18n="ar2_d">버스로 약 10분. 화곡동남부시장(도보 30초)·성석교회(도보 1분) 정류장에서 바로 이용해요.</p>
+          </div>
+        </div>
+        <div class="ar-card reveal">
+          <span class="ar-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9.5 12 5l9 4.5-9 4.5z"/><path d="M7 11.5v4.5c1.5 1.2 3.2 1.8 5 1.8s3.5-.6 5-1.8v-4.5"/><path d="M21 9.5v5"/></svg></span>
+          <div class="ar-body">
+            <h3 data-i18n="ar3_t">근처 대학</h3>
+            <span class="ar-meta" data-i18n="ar3_m">4개 대학</span>
+            <p data-i18n="ar3_d">강서대 · 호원대 · 서울한영대 · 동양미래대</p>
+          </div>
+        </div>
+        <div class="ar-card reveal">
+          <span class="ar-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="16" height="16" rx="3"/><path d="M12 8v8M8 12h8"/></svg></span>
+          <div class="ar-body">
+            <h3 data-i18n="ar4_t">근처 병원</h3>
+            <span class="ar-meta" data-i18n="ar4_m">6개 병원</span>
+            <p data-i18n="ar4_d">이대목동병원 · 이대서울병원 · 홍익병원 · 서남병원 · 부민병원 · 한림대 한강성심병원</p>
+          </div>
+        </div>
+        <div class="ar-card reveal">
+          <span class="ar-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="3.5" width="14" height="13" rx="3"/><path d="M5 11h14M9 20l1.5-3.5M15 20l-1.5-3.5M8.5 14h.01M15.5 14h.01"/></svg></span>
+          <div class="ar-body">
+            <h3 data-i18n="ar5_t">목동역 (5호선)</h3>
+            <span class="ar-meta" data-i18n="ar5_m">6628·6630번 버스 약 5분 (도보 10분)</span>
+            <p data-i18n="ar5_d">6628번·6630번 버스로 약 5분 (도보 10분). 5호선으로 여의도역까지 약 24분이에요.</p>
+          </div>
+        </div>
+        <div class="ar-card reveal">
+          <span class="ar-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="3.5" width="14" height="13" rx="3"/><path d="M5 11h14M9 20l1.5-3.5M15 20l-1.5-3.5M8.5 14h.01M15.5 14h.01"/></svg></span>
+          <div class="ar-body">
+            <h3 data-i18n="ar6_t">까치산역 (2·5호선)</h3>
+            <span class="ar-meta" data-i18n="ar6_m">6628·6630번 버스 약 5분 (도보 10분)</span>
+            <p data-i18n="ar6_d">6628번·6630번 버스로 약 5분 (도보 10분). 2호선·5호선 환승역이에요.</p>
+          </div>
+        </div>
+        <div class="ar-card reveal">
+          <span class="ar-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="16" height="13" rx="2.5"/><path d="M4 11h16M8 17v2.5M16 17v2.5M8 14h.01M16 14h.01"/></svg></span>
+          <div class="ar-body">
+            <h3 data-i18n="ar7_t">버스정류장</h3>
+            <span class="ar-meta" data-i18n="ar7_m">화곡동남부시장 30초 · 성석교회 1분</span>
+            <p data-i18n="ar7_d">화곡동남부시장 정류장 도보 30초, 성석교회 정류장 도보 1분. 환승 없이 신촌(연대·이대·서강대)까지 가는 6714·6716번도 바로 이용해요.</p>
+          </div>
+        </div>
+        <div class="ar-card reveal">
+          <span class="ar-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 8h11v6a4 4 0 0 1-4 4H9a4 4 0 0 1-4-4z"/><path d="M16 9.5h1.5a2.5 2.5 0 0 1 0 5H16"/><path d="M8 4.5c0 .8-.8 1.2-.8 2M11.5 4.5c0 .8-.8 1.2-.8 2"/></svg></span>
+          <div class="ar-body">
+            <h3 data-i18n="ar8_t">메가커피</h3>
+            <span class="ar-meta" data-i18n="ar8_m">도보 3분</span>
+            <p data-i18n="ar8_d">화곡남부시장점</p>
+          </div>
+        </div>
+        <div class="ar-card reveal">
+          <span class="ar-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 5h2l1.8 9.5h10.2L19.5 8H7"/><circle cx="9" cy="18.5" r="1.3"/><circle cx="16.5" cy="18.5" r="1.3"/></svg></span>
+          <div class="ar-body">
+            <h3 data-i18n="ar9_t">대형 슈퍼마켓</h3>
+            <span class="ar-meta" data-i18n="ar9_m">도보 3분</span>
+            <p data-i18n="ar9_d">남부시장 안에 있어요.</p>
+          </div>
+        </div>
+        <div class="ar-card reveal">
+          <span class="ar-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M6 8h12l-1 11.5H7z"/><path d="M9 8V6.5a3 3 0 0 1 6 0V8"/></svg></span>
+          <div class="ar-body">
+            <h3 data-i18n="ar10_t">다이소</h3>
+            <span class="ar-meta" data-i18n="ar10_m">도보 5분</span>
+            <p data-i18n="ar10_d">목동사거리 근처</p>
+          </div>
+        </div>
+        <div class="ar-card reveal">
+          <span class="ar-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 10 12 4.5 20.5 10z"/><path d="M5.5 10v7M10 10v7M14 10v7M18.5 10v7M3.5 19.5h17"/></svg></span>
+          <div class="ar-body">
+            <h3 data-i18n="ar11_t">은행</h3>
+            <span class="ar-meta" data-i18n="ar11_m">도보 5분</span>
+            <p data-i18n="ar11_d">신한 · 하나 · 우리 · KB국민 · 기업은행</p>
+          </div>
+        </div>
+        <div class="ar-card reveal">
+          <span class="ar-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10 5.5 5h13L20 10"/><path d="M4 10a2 2 0 0 0 4 0 2 2 0 0 0 4 0 2 2 0 0 0 4 0 2 2 0 0 0 4 0"/><path d="M5.5 12v7.5h13V12"/><path d="M10 19.5v-4.5h4v4.5"/></svg></span>
+          <div class="ar-body">
+            <h3 data-i18n="ar12_t">재래시장</h3>
+            <span class="ar-meta" data-i18n="ar12_m">도보 2분</span>
+            <p data-i18n="ar12_d">화곡동 남부시장이 바로 코앞에 있어요.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="reviews">
+    <div class="wrap">
+      <span class="eyebrow">Reviews</span>
+      <h2 data-i18n="rev_h2">입실자 후기</h2>
+      <div class="review-card reveal">
+        <span class="rev-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4l2.4 5 5.4.7-4 3.8 1 5.4-4.8-2.7-4.8 2.7 1-5.4-4-3.8 5.4-.7z"/></svg></span>
+        <h3 data-i18n="rev_h">실제 입실자 후기는 네이버 플레이스에서 확인하세요</h3>
+        <p data-i18n="rev_p">메가스테이 화곡의 실제 입실자 후기와 사진은 네이버 플레이스에 등록되어 있어요. 아래 버튼을 누르면 네이버 플레이스 후기 페이지가 새 탭으로 열립니다.</p>
+        <a class="btn btn-talk" href="https://pcmap.place.naver.com/place/1818552080/review" target="_blank" rel="noopener" data-i18n="rev_btn">네이버 플레이스에서 실제 입실자 후기 보기</a>
       </div>
     </div>
   </section>
@@ -467,7 +673,7 @@
           <li>하이엔드룸에는 개별 삼성건조기가 추가돼요.</li></ul></div></details>
         <details><summary data-i18n="faq4_q">공용 공간에는 무엇이 있나요?</summary><div class="ans" data-i18n-html="faq4_a"><ul>
           <li>공용 주방에 전기밥솥, 정수기, 식기, 조리도구, 각종 조미료가 있고 원두커피·밥·라면을 무료로 이용할 수 있어요.</li>
-          <li>공용 건조기 2대, 무선청소기 2대, 공기청정기, 택배 보관함, 공용건조기 빨래 보관함이 마련돼 있어요.</li></ul></div></details>
+          <li>공용 건조기 2대, 무선청소기 2대 (방청소용 · 공용공간청소용 별도), 공기청정기, 택배 보관함, 공용건조기 빨래 보관함이 마련돼 있어요.</li></ul></div></details>
         <details><summary data-i18n="faq5_q">주차는 되나요?</summary><div class="ans" data-i18n-html="faq5_a"><ul>
           <li>건물 내 주차장은 선착순 12대까지 가능해요.</li>
           <li>인근 공영주차장(도보 2분)은 19시 이후 무료로 이용할 수 있어요.</li></ul></div></details>
@@ -545,7 +751,7 @@
         </div>
         <div class="en-card">
           <h3>Shared facilities</h3>
-          <p>Shared kitchen with free coffee, rice and ramen, rice cookers, water purifier, cookware and dishes; two shared dryers; two cordless vacuums; parcel locker; shared dryer laundry storage. Free night parking from 19:00 at nearby public parking (2 min walk); building parking first-come, first-served, 12 spaces.</p>
+          <p>Shared kitchen with free coffee, rice and ramen, rice cookers, water purifier, cookware and dishes; two shared dryers; two cordless vacuums (separate for rooms and shared areas); parcel locker; shared dryer laundry storage. Free night parking from 19:00 at nearby public parking (2 min walk); building parking first-come, first-served, 12 spaces.</p>
         </div>
         <div class="en-card">
           <h3>Location &amp; contact</h3>
@@ -650,13 +856,13 @@ const EN = {
   logo_alt:'MegaStay Hwagok logo',
   brand_sub:'MegaStay Hwagok',
   nav_label:'Main menu',
-  nav_rooms:'Rooms', nav_options:'Options', nav_common:'Common', nav_faq:'FAQ', nav_location:'Location', nav_contact:'Contact',
+  nav_rooms:'Rooms', nav_options:'Options', nav_common:'Common', nav_video:'Video', nav_around:'Around', nav_review:'Reviews', nav_faq:'FAQ', nav_location:'Location', nav_contact:'Contact',
   cta_kakao:'KakaoTalk', cta_talk:'Naver TalkTalk',
   hero_alt:'MegaStay Hwagok room interior — bed, desk, wall-mounted TV, refrigerator and washing machine',
   hero_tag:'236 Gomdallae-ro, Gangseo-gu, Seoul · 2F (Hwagok-dong)',
-  hero_title:'MegaStay Hwagok<br>Premium Goshiwon',
+  hero_title:'Officetel-style Premium Residence<br>MegaStay Hwagok',
   hero_price:'From <b>KRW 650,000</b>/mo',
-  hero_desc:'Premium goshiwon (studio) in Hwagok-dong with a private bathroom and in-room washer. Start with a KRW 200,000 deposit.',
+  hero_desc:'Officetel-style premium residence in Hwagok-dong with a private bathroom and in-room washer. Start with a KRW 200,000 deposit.',
   chip_deposit:'KRW 200,000 deposit',
   chip_private:'Private bathroom & washer in every room',
   chip_14:'14 standard amenities',
@@ -690,7 +896,7 @@ const EN = {
   common_h2:'Clean, well-kept shared facilities',
   common_lead:'Free coffee, rice and ramen in the shared kitchen. Two shared dryers, a water purifier, rice cookers, dishes and cookware are provided.',
   cf_1:'Shared kitchen', cf_2:'Free coffee', cf_3:'Free rice · ramen', cf_4:'Rice cooker · water purifier', cf_5:'Dishes · cookware',
-  cf_6:'Two shared dryers', cf_7:'Two cordless vacuums', cf_8:'Parcel locker', cf_9:'Shared dryer laundry storage',
+  cf_6:'Two shared dryers', cf_7:'Two cordless vacuums (separate for rooms and shared areas)', cf_8:'Parcel locker', cf_9:'Shared dryer laundry storage',
   faq_h2:'Frequently asked questions',
   faq1_q:'How much is the rent?',
   faq1_a:'<ul><li>Standard KRW 650,000 · Deluxe KRW 700,000–730,000 (rooms 209–218) · Suite KRW 750,000–770,000 · High-end KRW 780,000–800,000 (per month)</li><li>The deposit is KRW 200,000, and there is no maintenance fee (included in the monthly rent).</li><li>Short-term 1-week stay: inquire separately. Rates are based on off-peak season and may vary in peak season or by contract length.</li></ul>',
@@ -699,7 +905,7 @@ const EN = {
   faq3_q:'What is in each room?',
   faq3_a:'<ul><li>Every room includes 14 standard items: private bathroom, individual drum washing machine, individual air conditioner, two-door refrigerator, microwave, wall-mounted TV, individual high-speed Wi-Fi, storage bed, blackout curtains, vanity, shoe cabinet, system wardrobe, clothes rack, and desk & chair.</li><li>High-end rooms add a private Samsung dryer.</li></ul>',
   faq4_q:'What is in the shared areas?',
-  faq4_a:'<ul><li>The shared kitchen has rice cookers, a water purifier, dishes, cookware and seasonings, and you can enjoy free coffee, rice and ramen.</li><li>Two shared dryers, two cordless vacuums, an air purifier, a parcel locker and shared dryer laundry storage are provided.</li></ul>',
+  faq4_a:'<ul><li>The shared kitchen has rice cookers, a water purifier, dishes, cookware and seasonings, and you can enjoy free coffee, rice and ramen.</li><li>Two shared dryers, two cordless vacuums (separate for rooms and shared areas), an air purifier, a parcel locker and shared dryer laundry storage are provided.</li></ul>',
   faq5_q:'Is parking available?',
   faq5_a:'<ul><li>Building parking is first-come, first-served for up to 12 cars.</li><li>Nearby public parking (2 min walk) is free after 19:00.</li></ul>',
   faq6_q:'Is public transport convenient?',
@@ -735,7 +941,36 @@ const EN = {
   sns_blog:'Naver Blog', sns_insta:'Instagram', sns_wa:'WhatsApp', sns_booking:'Naver Booking',
   foot_copy:'© 2026 MegaStay Hwagok. All rights reserved.',
   dock_call:'Call', dock_kakao:'KakaoTalk', dock_talk:'Naver TalkTalk',
-  lb_close:'Close', lb_prev:'Previous', lb_next:'Next'
+  lb_close:'Close', lb_prev:'Previous', lb_next:'Next',
+  video_h2:'See the rooms and shared areas on video',
+  video_lead:'Three YouTube videos show the rooms and shared areas of MegaStay Hwagok. Press the play button to watch right on this page.',
+  vid1_t:'Magaok Stn · Mokdong Stn · Hwagok-dong Premium Residence — MegaStay Hwagok', vid1_c:'Kim Seong-hun',
+  vid1_alt:'MegaStay Hwagok bathroom — YouTube video thumbnail', vid1_play:'Play video: Magaok Stn · Mokdong Stn · Hwagok-dong Premium Residence — MegaStay Hwagok',
+  vid2_t:'Gangseo-gu, Seoul · Hwagok-dong! Premium Residence “MegaStay Hwagok”', vid2_c:'Billy Tour',
+  vid2_alt:'MegaStay Hwagok room interior — YouTube video thumbnail', vid2_play:'Play video: Gangseo-gu, Seoul · Hwagok-dong! Premium Residence “MegaStay Hwagok”',
+  vid3_t:'How to Open a Goshiwon (2) — “MegaStay Hwagok”', vid3_c:'Goshiwon Study',
+  vid3_alt:'MegaStay Hwagok room interior — YouTube video thumbnail', vid3_play:'Play video: How to Open a Goshiwon (2) — “MegaStay Hwagok”',
+  video_watch:'Watch on YouTube',
+  around_h2:'Neighborhood & everyday amenities',
+  around_lead:'A main-road location close to Hwagok-dong Nambu Market, Mokdong and Kkachisan Stations, academies and hospitals.',
+  around_safety_h:'Safe on the main road',
+  around_safety_p:'Located on the main road with no nightlife venues or karaoke bars nearby — quiet and safe.',
+  ar1_t:'Sidae Injae Mokdong', ar1_m:'About 10 min by bus', ar1_d:'About 10 minutes by bus. Board right at Hwagok-dong Nambu Market (30 sec walk) or Seongseok Church (1 min walk).',
+  ar2_t:'Jongno Academy Mokdong', ar2_m:'About 10 min by bus', ar2_d:'About 10 minutes by bus. Board right at Hwagok-dong Nambu Market (30 sec walk) or Seongseok Church (1 min walk).',
+  ar3_t:'Nearby universities', ar3_m:'4 universities', ar3_d:'Gangseo Univ. · Howon Univ. · Seoul Hanyoung Univ. · Dongyang Mirae Univ.',
+  ar4_t:'Nearby hospitals', ar4_m:'6 hospitals', ar4_d:'Ewha Womans Univ. Mokdong Hospital · Ewha Womans Univ. Seoul Hospital · Hongik Hospital · Seonam Hospital · Bumin Hospital · Hallym Univ. Hangang Sacred Heart Hospital',
+  ar5_t:'Mokdong Station (Line 5)', ar5_m:'Buses 6628 · 6630 — about 5 min (10 min walk)', ar5_d:'Buses 6628 and 6630 take about 5 minutes (10 minutes on foot). Line 5 reaches Yeouido Station in about 24 minutes.',
+  ar6_t:'Kkachisan Station (Lines 2 · 5)', ar6_m:'Buses 6628 · 6630 — about 5 min (10 min walk)', ar6_d:'Buses 6628 and 6630 take about 5 minutes (10 minutes on foot). Transfer station for Lines 2 and 5.',
+  ar7_t:'Bus stops', ar7_m:'Hwagok-dong Nambu Market 30 sec · Seongseok Church 1 min', ar7_d:'Hwagok-dong Nambu Market stop is a 30-second walk; Seongseok Church stop is a 1-minute walk. Buses 6714 and 6716 also stop right here for a no-transfer ride to Sinchon (Yonsei · Ewha · Sogang).',
+  ar8_t:'Mega Coffee', ar8_m:'3 min walk', ar8_d:'Hwagok Nambu Market branch',
+  ar9_t:'Large supermarket', ar9_m:'3 min walk', ar9_d:'Inside Nambu Market.',
+  ar10_t:'Daiso', ar10_m:'5 min walk', ar10_d:'Near Mokdong intersection',
+  ar11_t:'Banks', ar11_m:'5 min walk', ar11_d:'Shinhan · Hana · Woori · KB Kookmin · IBK',
+  ar12_t:'Traditional market', ar12_m:'2 min walk', ar12_d:'Hwagok-dong Nambu Market is right in front.',
+  rev_h2:'Resident reviews',
+  rev_h:'See real resident reviews on Naver Place',
+  rev_p:'Real resident reviews and photos of MegaStay Hwagok are posted on Naver Place. The button below opens the Naver Place review page in a new tab.',
+  rev_btn:'See real resident reviews on Naver Place'
 };
 const pad = n => String(n).padStart(2,'0');
 const LANG_KEY = 'megastayhg-lang';
@@ -828,6 +1063,17 @@ function renderCommon(){
     cm.appendChild(b);
   });
 }
+
+// video (click-to-load YouTube iframe — keeps initial page load light)
+document.querySelectorAll('.video-thumb').forEach(btn => {
+  btn.addEventListener('click', () => {
+    if (btn.classList.contains('playing')) return;
+    const id = btn.dataset.yid;
+    const label = btn.getAttribute('aria-label') || 'YouTube video';
+    btn.innerHTML = `<iframe src="https://www.youtube.com/embed/${id}?autoplay=1&rel=0" title="${label}" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>`;
+    btn.classList.add('playing');
+  });
+});
 
 // lightbox
 const lb = document.getElementById('lb'), lbTrack = document.getElementById('lbTrack');
