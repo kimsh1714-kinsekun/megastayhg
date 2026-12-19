@@ -346,6 +346,9 @@
     nav.menu{gap:10px;font-size:13.5px}
     .brand small{display:none}
   }
+  /* 9-item nav: English labels and header CTAs are wider — keep desktop header on one line */
+  @media (min-width:960px){html.i18n-en .brand small{display:none}}
+  @media (min-width:1024px){html.i18n-en nav.menu{gap:6px;font-size:13px}}
   @media (max-width:959px){
     .hero-btns{gap:8px}
     .hero-btns .btn{height:48px;font-size:14.5px;padding:0 14px}
