@@ -51,7 +51,7 @@
   *{box-sizing:border-box;margin:0;padding:0}
   html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
   body{font-family:"Pretendard","Apple SD Gothic Neo","Noto Sans KR","Malgun Gothic",system-ui,sans-serif;
-    background:var(--bg);color:var(--ink);line-height:1.6;letter-spacing:-.01em;word-break:keep-all;padding-bottom:84px}
+    background:var(--bg);color:var(--ink);line-height:1.6;letter-spacing:-.01em;word-break:keep-all}
   img{display:block;max-width:100%}
   a{color:inherit;text-decoration:none}
   .wrap{max-width:var(--max);margin:0 auto;padding:0 20px}
@@ -72,8 +72,8 @@
   nav.menu a{white-space:nowrap}
   nav.menu a:hover{color:var(--ink)}
   nav.menu a.lang{border:1.5px solid var(--line);border-radius:999px;padding:3px 10px;font-size:12px;letter-spacing:.08em;color:var(--ink-2)}
-  .hdr-ctas{display:none;gap:6px;align-items:center}
-  .btn.hdr-cta{display:none}
+  .hdr-ctas{display:flex;gap:6px;align-items:center}
+  .btn.hdr-cta{display:inline-flex;height:38px;font-size:13.5px;padding:0 12px;border-radius:11px;white-space:nowrap}
 
   /* hero */
   .hero{position:relative;padding:0;margin-top:-60px}
@@ -92,12 +92,12 @@
   .chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:16px}
   .chip{font-size:12px;font-weight:600;padding:6px 10px;border-radius:999px;background:rgba(255,255,255,.94);color:var(--ink)}
   .hero-btns{display:flex;gap:10px;margin-top:22px;flex-wrap:wrap}
-  .hero .btn-talk{display:inline-flex}
   .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:52px;padding:0 22px;border-radius:14px;font-weight:700;font-size:16px;transition:transform .15s,background .2s;border:0;cursor:pointer;font-family:inherit}
   .btn:active{transform:scale(.98)}
   .btn-light{background:#fff;color:var(--ink)}
   .btn-kakao{background:var(--kakao);color:#191600}
   .btn-talk{background:var(--talk);color:#fff}
+  .naver-sm{font-size:.8em;font-weight:600;opacity:.92}
   .btn-dark{background:var(--accent);color:#fff}
   .btn-line{border:1.5px solid var(--line);background:var(--paper)}
 
@@ -130,7 +130,7 @@
   .points li.extra{background:var(--accent);border-color:var(--accent);color:#fff}
   .points li.extra::before{content:"+ ";font-weight:800;color:#d9b88f}
   .room-actions{display:flex;gap:6px;margin-top:18px}
-  .room-actions .btn{flex:1;min-width:0;height:48px;font-size:14px;padding:0 8px;white-space:nowrap}
+  .room-actions .btn{flex:0 0 auto;height:46px;font-size:14px;padding:0 18px;white-space:nowrap}
 
   .included{margin-top:28px;background:var(--accent);color:#f3ede6;border-radius:24px;padding:26px 22px;display:grid;gap:18px}
   .included h3{font-size:22px;font-weight:800;color:#fff;margin-top:6px;line-height:1.3}
@@ -151,10 +151,11 @@
   .opt-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin-top:24px}
   .opt-grid li{list-style:none;display:flex;align-items:center;gap:8px;font-size:14px;font-weight:600;background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:11px 12px;color:var(--ink)}
   .opt-grid li::before{content:"✓";color:var(--wood-d);font-weight:800;flex:none}
-  .opt-extra{margin-top:12px;background:var(--accent);color:#fff;border-radius:16px;padding:14px 16px;display:flex;flex-wrap:wrap;align-items:center;gap:4px 10px}
+  .opt-grid li.opt-extra{grid-column:span 2;background:var(--accent);color:#fff;border:0;border-radius:12px;padding:10px 14px;display:flex;flex-wrap:wrap;align-items:center;gap:2px 10px}
+  .opt-grid li.opt-extra::before{content:none}
   .opt-extra .k{font-size:12px;font-weight:800;letter-spacing:.05em;color:#d9b88f}
-  .opt-extra strong{font-size:17px;font-weight:800;letter-spacing:-.01em}
-  .opt-extra small{flex-basis:100%;font-size:13px;color:#bfb4a7}
+  .opt-extra strong{font-size:16.5px;font-weight:800;letter-spacing:-.01em}
+  .opt-extra small{flex-basis:100%;font-size:12.5px;color:#cfc5b9;line-height:1.45}
   .sub-h{font-size:18px;font-weight:800;letter-spacing:-.02em;margin:34px 0 0}
 
   /* why */
@@ -270,11 +271,6 @@
   footer .sns a{font-size:13px;font-weight:600;color:var(--ink-2);background:var(--paper);border:1px solid var(--line);border-radius:999px;padding:6px 12px}
   footer .sns a:hover{border-color:var(--wood);color:var(--ink)}
 
-  /* mobile bottom bar */
-  .dock{position:fixed;left:0;right:0;bottom:0;z-index:50;background:rgba(255,255,255,.96);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-top:1px solid var(--line);padding:10px 10px calc(10px + env(safe-area-inset-bottom));display:grid;grid-template-columns:0.8fr 1.1fr 1.1fr;gap:6px}
-  .dock .btn{height:52px;font-size:14.5px;padding:0 6px;gap:6px}
-  .dock svg{width:18px;height:18px;flex:none}
-
   /* lightbox */
   .lb{position:fixed;inset:0;z-index:100;background:rgba(10,8,6,.96);display:none;flex-direction:column}
   .lb.open{display:flex}
@@ -292,7 +288,6 @@
   @media (min-width:760px){
     section{padding:100px 0}
     .opt-grid{grid-template-columns:repeat(4,1fr)}
-    .opt-extra small{flex-basis:auto;margin-left:auto}
     .room-body{padding:22px}
     .am-grid{grid-template-columns:repeat(4,1fr);gap:12px;margin-top:28px}
     .am{position:relative;display:block;aspect-ratio:1/1;padding:0;border:0;border-radius:16px;overflow:hidden;background:#ebe5dc}
@@ -330,16 +325,15 @@
   }
   @media (min-width:960px){
     nav.menu{display:flex}
-    .hdr-ctas{display:flex}
-    .btn.hdr-cta{display:inline-flex;height:38px;font-size:13.5px;padding:0 12px;border-radius:11px}
-    body{padding-bottom:0}
-    .dock{display:none}
     .hero-img{height:min(92svh,820px);min-height:560px}
   }
   @media (min-width:960px) and (max-width:1023px){
-    nav.menu{gap:12px;font-size:13.5px}
-    .hdr-ctas{display:none}
+    nav.menu{gap:8px;font-size:13px}
+    .hdr-ctas{gap:4px}
+    .btn.hdr-cta{height:34px;font-size:12.5px;padding:0 9px;border-radius:10px}
     .brand small{display:none}
+    html.i18n-en nav.menu{gap:5px;font-size:12px}
+    html.i18n-en .btn.hdr-cta{font-size:11.5px;padding:0 7px}
   }
   @media (min-width:1024px) and (max-width:1240px){
     nav.menu{gap:10px;font-size:13.5px}
@@ -362,6 +356,26 @@
   .lang-switch .sep{width:1px;height:12px;background:var(--line);flex:none}
   @media (max-width:430px){.brand small{display:none}}
   @media (max-width:959px){.hdr-right{gap:6px}}
+  @media (max-width:760px){
+    header .brand small{display:none}
+    .hdr-ctas{gap:4px}
+    .btn.hdr-cta{height:34px;font-size:12.5px;padding:0 9px;border-radius:10px}
+    html.i18n-en .btn.hdr-cta{font-size:11.5px;padding:0 7px}
+  }
+  @media (max-width:640px){
+    header .brand{gap:0}
+    header .brand b,header .brand small{display:none}
+    header .brand .mark{width:38px;height:38px;border-radius:9px}
+    .hdr-right{gap:4px}
+    .hdr-ctas{gap:4px}
+    .btn.hdr-cta{height:32px;font-size:12px;padding:0 8px;border-radius:9px;gap:0}
+    .lang-switch button{font-size:11px;padding:5px 7px}
+    html.i18n-en .btn.hdr-cta{font-size:11px;padding:0 7px}
+  }
+  @media (max-width:359px){
+    .btn.hdr-cta{font-size:11px;padding:0 6px;height:30px}
+    .lang-switch button{font-size:10.5px;padding:5px 5px}
+  }
   html.i18n-en #english{display:none}
   html.i18n-en .room .en{display:none}
   html.i18n-en .room h3{font-size:21px}
@@ -369,14 +383,12 @@
   html.i18n-en .price span{font-size:12.5px}
   html.i18n-en .room-top{flex-wrap:wrap}
   html.i18n-en .price{margin-left:auto}
-  html.i18n-en .room-actions .btn{font-size:12px;padding:0 4px;letter-spacing:-.01em}
-  html.i18n-en .dock .btn{font-size:12px;gap:4px}
   html.i18n-en .hero-copy h1{font-size:clamp(32px,8.2vw,56px);letter-spacing:-.025em}
   html.i18n-en .hero-price{font-size:16px}
   html.i18n-en .hero-price b{font-size:18px}
   html.i18n-en .opt-extra strong{font-size:16px}
   @media (min-width:760px){html.i18n-en .room h3{font-size:22px}html.i18n-en .price b{font-size:23px}}
-  @media (max-width:380px){html.i18n-en .room-actions .btn{font-size:11px;padding:0 3px}html.i18n-en .dock .btn{font-size:11px;padding:0 3px}html.i18n-en .price b{font-size:18px}}
+  @media (max-width:380px){html.i18n-en .price b{font-size:18px}}
 </style>
 </head>
 <body>
@@ -397,7 +409,7 @@
       </div>
       <div class="hdr-ctas">
         <a class="btn btn-kakao hdr-cta" href="https://pf.kakao.com/_tEfxfG/chat" target="_blank" rel="noopener" data-i18n="cta_kakao">카톡 상담</a>
-        <a class="btn btn-talk hdr-cta" href="https://talk.naver.com/ct/w4s2hk" target="_blank" rel="noopener" data-i18n="cta_talk">톡톡 상담</a>
+        <a class="btn btn-talk hdr-cta" href="https://talk.naver.com/ct/w4s2hk" target="_blank" rel="noopener" data-i18n-html="cta_talk"><span class="talk-txt"><span class="naver-sm">네이버</span> 톡톡</span></a>
       </div>
     </div>
   </div>
@@ -419,8 +431,6 @@
         </div>
         <div class="hero-btns">
           <a class="btn btn-light" href="#rooms" data-i18n="hero_btn_rooms">객실 보기</a>
-          <a class="btn btn-kakao" href="https://pf.kakao.com/_tEfxfG/chat" target="_blank" rel="noopener" data-i18n="hero_btn_kakao">카톡으로 빈방 문의</a>
-          <a class="btn btn-talk" href="https://talk.naver.com/ct/w4s2hk" target="_blank" rel="noopener" data-i18n="hero_btn_talk">네이버 톡톡</a>
         </div>
       </div>
     </div>
@@ -460,11 +470,11 @@
         <li data-i18n="opt_i1">개인욕실</li><li data-i18n="opt_i2">개별 드럼세탁기</li><li data-i18n="opt_i3">개별 에어컨</li><li data-i18n="opt_i4">투도어 냉장고</li><li data-i18n="opt_i5">전자레인지</li>
         <li data-i18n="opt_i6">벽걸이 TV</li><li data-i18n="opt_i7">개별 초고속 wifi</li><li data-i18n="opt_i8">수납침대</li><li data-i18n="opt_i9">암막커튼</li><li data-i18n="opt_i10">화장대</li>
         <li data-i18n="opt_i11">신발장</li><li data-i18n="opt_i12">시스템 옷장</li><li data-i18n="opt_i13">행거</li><li data-i18n="opt_i14">책상/의자</li>
+        <li class="opt-extra">
+          <span class="k" data-i18n="opt_extra_k">하이엔드룸 전용</span><strong data-i18n="opt_extra_strong">개별 삼성건조기</strong>
+          <small data-i18n="opt_extra_small">하이엔드룸(201·202·203·205·207호)에 기본으로 들어가 있어요.</small>
+        </li>
       </ul>
-      <div class="opt-extra">
-        <span class="k" data-i18n="opt_extra_k">하이엔드룸 전용</span><strong data-i18n="opt_extra_strong">개별 삼성건조기</strong>
-        <small data-i18n="opt_extra_small">하이엔드룸(201·202·203·205·207호)에 기본으로 들어가 있어요.</small>
-      </div>
       <h3 class="sub-h" data-i18n="opt_subh">사진으로 보기</h3>
       <div class="am-grid" id="amGrid"></div>
       <p class="photo-note" data-i18n="opt_note">※ 사진 속 침구와 소품은 촬영 연출이에요. 입실하시면 기본 가구와 가전이 갖춰진 깨끗한 상태로 드려요.</p>
@@ -776,7 +786,7 @@
     <p data-i18n="final_p">입실 예정일을 알려주시면 빠르고 정확하게 안내해 드려요.</p>
     <div class="hero-btns">
       <a class="btn btn-kakao" href="https://pf.kakao.com/_tEfxfG/chat" target="_blank" rel="noopener" data-i18n="final_kakao">카톡 상담</a>
-      <a class="btn btn-talk" href="https://talk.naver.com/ct/w4s2hk" target="_blank" rel="noopener" data-i18n="final_talk">네이버 톡톡</a>
+      <a class="btn btn-talk" href="https://talk.naver.com/ct/w4s2hk" target="_blank" rel="noopener" data-i18n-html="final_talk"><span class="talk-txt"><span class="naver-sm">네이버</span> 톡톡</span></a>
       <a class="btn btn-light" href="tel:07080805351" data-i18n="final_call">전화 문의</a>
     </div>
   </div>
@@ -800,12 +810,6 @@
     <p style="margin-top:16px" data-i18n="foot_copy">© 2026 메가스테이 화곡. All rights reserved.</p>
   </div>
 </footer>
-
-<div class="dock">
-  <a class="btn btn-line" href="tel:07080805351"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M5 3.5h3.5l1.8 4.6-2.3 1.5a11 11 0 0 0 6.4 6.4l1.5-2.3 4.6 1.8V19a2 2 0 0 1-2 2A17 17 0 0 1 3 5.5a2 2 0 0 1 2-2z"/></svg><span data-i18n="dock_call">전화</span></a>
-  <a class="btn btn-kakao" href="https://pf.kakao.com/_tEfxfG/chat" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 3.5c-5 0-9 3.2-9 7.1 0 2.5 1.6 4.7 4.1 6l-.9 3.4c-.1.3.3.6.6.4l4-2.7c.4 0 .8.1 1.2.1 5 0 9-3.2 9-7.2S17 3.5 12 3.5z"/></svg><span data-i18n="dock_kakao">카톡 문의</span></a>
-  <a class="btn btn-talk" href="https://talk.naver.com/ct/w4s2hk" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.5 11.5a8 8 0 0 1-11.8 7L4 20l1.6-4.2A8 8 0 1 1 20.5 11.5z"/></svg><span data-i18n="dock_talk">톡톡 문의</span></a>
-</div>
 
 <div class="lb" id="lb" aria-hidden="true">
   <div class="lb-top"><span id="lbTitle"></span><span id="lbCount"></span><button class="lb-close" id="lbClose" aria-label="닫기" data-i18n-aria="lb_close">×</button></div>
@@ -865,7 +869,7 @@ const EN = {
   brand_sub:'MegaStay Hwagok',
   nav_label:'Main menu',
   nav_rooms:'Rooms', nav_options:'Options', nav_common:'Common', nav_video:'Video', nav_around:'Around', nav_review:'Reviews', nav_faq:'FAQ', nav_location:'Location', nav_contact:'Contact',
-  cta_kakao:'KakaoTalk', cta_talk:'Naver TalkTalk',
+  cta_kakao:'KakaoTalk', cta_talk:'<span class="talk-txt"><span class="naver-sm">Naver</span> TalkTalk</span>',
   hero_alt:'MegaStay Hwagok room interior — bed, desk, wall-mounted TV, refrigerator and washing machine',
   hero_tag:'236 Gomdallae-ro, Gangseo-gu, Seoul · 2F (Hwagok-dong)',
   hero_title:'Officetel-style Premium Residence<br>MegaStay Hwagok',
@@ -875,8 +879,6 @@ const EN = {
   chip_private:'Private bathroom & washer in every room',
   chip_14:'14 standard amenities',
   hero_btn_rooms:'View rooms',
-  hero_btn_kakao:'Check availability on KakaoTalk',
-  hero_btn_talk:'Naver TalkTalk',
   rooms_h2:'Find the room that suits you',
   rooms_lead:'Every room includes 14 standard amenities. Four room types — Standard, Deluxe, Suite and High-end — from KRW 650,000 per month.',
   rooms_note:'※ Photos show actual rooms of each type (High-end 201 · Suite 208 · Standard 219 · Deluxe 211). Bedding and props in the photos are for staging; rooms are handed over with all basic furniture and appliances in place.',
@@ -941,14 +943,13 @@ const EN = {
   loc_booking_link:'Request a tour on Naver TalkTalk',
   final_h2:'Check available rooms now',
   final_p:'Tell us your move-in date and we will get back to you quickly and accurately.',
-  final_kakao:'KakaoTalk', final_talk:'Naver TalkTalk', final_call:'Call us',
+  final_kakao:'KakaoTalk', final_talk:'<span class="talk-txt"><span class="naver-sm">Naver</span> TalkTalk</span>', final_call:'Call us',
   foot_addr:'2F, 236 Gomdallae-ro, Gangseo-gu, Seoul (Hwagok-dong)',
   foot_rep:'Representative Jeong Ji-yeon · Business registration no. 116-07-17367',
   foot_phone:'Phone 070-8080-5351 · Email wjdwldus20@hanmail.net',
   sns_kakao_ch:'KakaoTalk Channel', sns_kakao_open:'KakaoTalk Open Chat', sns_talk:'Naver TalkTalk',
   sns_blog:'Naver Blog', sns_insta:'Instagram', sns_wa:'WhatsApp', sns_place:'Naver Place',
   foot_copy:'© 2026 MegaStay Hwagok. All rights reserved.',
-  dock_call:'Call', dock_kakao:'KakaoTalk', dock_talk:'Naver TalkTalk',
   lb_close:'Close', lb_prev:'Previous', lb_next:'Next',
   video_h2:'See the rooms and shared areas on video',
   video_lead:'Three YouTube videos show the rooms and shared areas of MegaStay Hwagok. Press the play button to watch right on this page.',
@@ -1030,8 +1031,6 @@ function renderRooms(){
         <ul class="points">${items.map((p,i)=>`<li${i>=COMMON_ITEMS.length?' class="extra"':''}>${p}</li>`).join('')}</ul>
         <div class="room-actions">
           <button class="btn btn-line" type="button" data-open>${T('사진 보기','View photos')}</button>
-          <a class="btn btn-kakao" href="${KAKAO}" target="_blank" rel="noopener">${T('카톡 문의','KakaoTalk')}</a>
-          <a class="btn btn-talk" href="${TALK}" target="_blank" rel="noopener">${T('톡톡 문의','Naver TalkTalk')}</a>
         </div>
       </div>`;
     list.appendChild(el);
