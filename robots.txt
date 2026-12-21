@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://megastayhg.co.kr/sitemap.xml
